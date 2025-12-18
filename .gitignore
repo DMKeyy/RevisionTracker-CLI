@@ -14,3 +14,8 @@ pip-delete-this-directory.txt.gz
 
 # Application Data
 revision_data.json
+
+# PyInstaller
+*.spec
+dist/
+build/
