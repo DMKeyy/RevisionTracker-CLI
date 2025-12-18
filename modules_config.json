@@ -1,0 +1,53 @@
+{
+    "modules": {
+        "COMPIL": {
+            "date": "06/01/2026",
+            "chapitre_total": 3,
+            "chapitre_done": 0,
+            "td_total": 3,
+            "td_done": 0
+        },
+        "PLD": {
+            "date": "08/01/2026",
+            "chapitre_total": 5,
+            "chapitre_done": 0,
+            "td_total": 1,
+            "td_done": 0
+        },
+        "ADMBDD": {
+            "date": "11/01/2026",
+            "chapitre_total": 4,
+            "chapitre_done": 0,
+            "td_total": 2,
+            "td_done": 0
+        },
+        "ANAL NUM1": {
+            "date": "14/01/2026",
+            "chapitre_total": 3,
+            "chapitre_done": 0,
+            "td_total": 2,
+            "td_done": 0
+        },
+        "GL": {
+            "date": "17/01/2026",
+            "chapitre_total": 10,
+            "chapitre_done": 0,
+            "td_total": 8,
+            "td_done": 0
+        },
+        "FIA": {
+            "date": "19/01/2026",
+            "chapitre_total": 4,
+            "chapitre_done": 0,
+            "td_total": 0,
+            "td_done": 0
+        },
+        "JeuVid": {
+            "date": "20/01/2026",
+            "chapitre_total": 3,
+            "chapitre_done": 0,
+            "td_total": 0,
+            "td_done": 0
+        }
+    }
+}

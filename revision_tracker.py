@@ -4,24 +4,26 @@ import sys
 from datetime import datetime
 
 DATA_FILE = "revision_data.json"
+CONFIG_FILE = "modules_config.json"
 
-# Initial data extracted from the exam schedule
-DEFAULT_DATA = {
-    "modules": {
-        "COMPIL": {"date": "06/01/2026", "chapitre_total": 3, "chapitre_done": 0, "td_total": 3, "td_done": 0},
-        "PLD": {"date": "08/01/2026", "chapitre_total": 5, "chapitre_done": 0, "td_total": 1, "td_done": 0},
-        "ADMBDD": {"date": "11/01/2026", "chapitre_total": 4, "chapitre_done": 0, "td_total": 2, "td_done": 0},
-        "ANAL NUM1": {"date": "14/01/2026", "chapitre_total": 3, "chapitre_done": 0, "td_total": 2, "td_done": 0},
-        "GL": {"date": "17/01/2026", "chapitre_total": 10, "chapitre_done": 0, "td_total": 8, "td_done": 0},
-        "FIA": {"date": "19/01/2026", "chapitre_total": 4, "chapitre_done": 0, "td_total": 0, "td_done": 0},
-        "JeuVid": {"date": "20/01/2026", "chapitre_total": 3, "chapitre_done": 0, "td_total": 0, "td_done": 0},
-    }
-}
+def load_default_config():
+    """Loads the default configuration from the JSON file."""
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except json.JSONDecodeError:
+            print(f"Error: {CONFIG_FILE} is not valid JSON.")
+    
+    print(f"Warning: {CONFIG_FILE} not found or invalid. Using empty default.")
+    return {"modules": {}}
 
 def load_data():
     if not os.path.exists(DATA_FILE):
-        save_data(DEFAULT_DATA)
-        return DEFAULT_DATA
+        # Load defaults from config file
+        default_data = load_default_config()
+        save_data(default_data)
+        return default_data
     
     try:
         with open(DATA_FILE, 'r') as f:
@@ -35,7 +37,7 @@ def load_data():
             return data
     except json.JSONDecodeError:
         print("Error reading data file. Starting with default data.")
-        return DEFAULT_DATA
+        return load_default_config()
 
 def save_data(data):
     with open(DATA_FILE, 'w') as f:

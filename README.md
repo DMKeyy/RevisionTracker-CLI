@@ -80,5 +80,8 @@ Configuration updated!
 4. **Check Status**:
    - Select option `1` to see your overall progress and exam dates.
 
-## Data
-The data is stored in `revision_data.json`. You can back up this file to save your progress.
+## Data & Configuration
+- **Progress Data**: Stored in `revision_data.json`. This file tracks what you have done.
+- **Default Configuration**: Stored in `modules_config.json`. 
+  - If you want to reset the tool or give it to a friend, edit `modules_config.json` with the correct modules and dates.
+  - When the tool runs for the first time (or if `revision_data.json` is deleted), it loads the settings from `modules_config.json`.
