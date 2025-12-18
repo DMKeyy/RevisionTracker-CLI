@@ -1,0 +1,63 @@
+# Exam Revision Tracker
+
+A simple CLI tool to track your exam revision progress.
+
+## Features
+- Tracks progress for "Chapitre" and "TD" for each module.
+- Shows days remaining until each exam.
+- Visual progress bars.
+- Customizable total counts for each module.
+- Saves progress automatically to `revision_data.json`.
+
+## Usage
+
+1. **Run from Terminal**:
+   Open your terminal (PowerShell or CMD), navigate to the folder, and run:
+   ```bash
+   python revision_tracker.py
+   ```
+
+2. **Configure Modules**: 
+   - Select option `3` to set the total number of Chapitres and TDs for each module (since they vary).
+
+3. **Update Progress**:
+   - Select option `2` as you finish studying a Chapitre or TD to update your progress.
+
+4. **Check Status**:
+   - Select option `1` to see your overall progress and exam dates.
+
+## Preview
+
+**Main Menu:**
+```text
+==========================================
+      EXAM REVISION TRACKER (ING3 IA)     
+==========================================
+
+1. Show Status
+2. Update Progress
+3. Configure Module (Set Totals)
+4. Exit
+
+Select an option (1-4): 
+```
+
+**Status View:**
+```text
+==========================================
+      EXAM REVISION TRACKER (ING3 IA)     
+==========================================
+
+--- Current Status ---
+
+COMPIL (Exam: 06/01/2026 - 19 days left)
+  Chapitre: [██████████----------] 50% (5/10)
+  TD:       [████----------------] 20% (2/10)
+
+PLD (Exam: 08/01/2026 - 21 days left)
+  Chapitre: [--------------------] 0% (0/10)
+  TD:       [--------------------] 0% (0/10)
+```
+
+## Data
+The data is stored in `revision_data.json`. You can back up this file to save your progress.
